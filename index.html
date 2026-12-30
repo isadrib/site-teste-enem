@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROF ENEM — Questões IA</title>
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <img src="img/IMG_3750.PNG" alt="PROF ENEM — Questões IA" class="brand-logo" />
+        <div>
+          <div class="brand-title"><span class="prof">PROF</span> <span class="enem">ENEM</span></div>
+          <div class="brand-sub">Questões IA</div>
+          <div class="brand-slogan">Competências e habilidades sob medida</div>
+        </div>
+      </div>
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="matriz">1. Matriz da Disciplina</button>
+        <button class="tab-btn" data-tab="estudio">2. Estúdio de Questões</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ABA 1: MATRIZ -->
+    <section id="tab-matriz" class="tab-panel active">
+      <div class="disc-toolbar">
+        <div class="disc-bar" id="discBar"></div>
+        <div class="lock-badge" id="lockStatus">Disciplina ativa salva localmente</div>
+      </div>
+      <div class="comp-list" id="compList"></div>
+    </section>
+
+    <!-- ABA 2: ESTÚDIO DE QUESTÕES -->
+    <section id="tab-estudio" class="tab-panel">
+      <div class="studio-grid">
+        <div class="card">
+          <h2>
+            Configurar elaboração do item
+            <span class="locked-pill" id="lockedDiscBadge">Travado em Geografia</span>
+          </h2>
+          <div class="form-group">
+            <label for="selDisc">Disciplina (alterável na Aba 1)</label>
+            <select id="selDisc" disabled></select>
+          </div>
+          <div class="form-group">
+            <label for="selComp">Competência (C1–C6)</label>
+            <select id="selComp"></select>
+          </div>
+          <div class="form-group">
+            <label for="selHab">Habilidade (H1–H30)</label>
+            <select id="selHab"></select>
+          </div>
+          <div class="form-group">
+            <label for="inpTema">Tema / Objeto de Conhecimento</label>
+            <input id="inpTema" type="text" placeholder="Ex.: Disputas geopolíticas por terras raras" />
+          </div>
+          <div class="row-2">
+            <div class="form-group">
+              <label for="selNivel">Nível de Dificuldade (TRI)</label>
+              <select id="selNivel">
+                <option value="Fácil">Fácil</option>
+                <option value="Médio" selected>Médio</option>
+                <option value="Difícil">Difícil</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="inpQtd">Quantidade de Questões</label>
+              <input id="inpQtd" type="number" min="1" max="10" value="1" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="inpInter">Recorte complementar (opcional)</label>
+            <input id="inpInter" type="text" placeholder="Deixe em branco para manter foco exclusivo na disciplina" />
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Prompt Mestre pronto para copiar</h2>
+          <textarea id="promptOut" class="prompt-box" readonly></textarea>
+          <div class="actions">
+            <button class="btn-primary" id="btnCopy">Copiar Prompt</button>
+            <button class="btn-amber" id="btnSave">Salvar no Banco Local</button>
+            <button class="btn-secondary" id="btnReset">Limpar Tema</button>
+            <span class="toast" id="copyToast"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card saved-section">
+        <h2>Prompts salvos localmente (neste navegador)</h2>
+        <div class="saved-list" id="savedList"></div>
+      </div>
+    </section>
+  </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
